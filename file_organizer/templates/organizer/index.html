@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Organizer</title>
+    <link rel="stylesheet" href="{% static 'organizer/style.css' %}">
+</head>
+<body class="{% if dark_mode %}dark-mode{% endif %}">
+
+<form action="/dark-mode/" method="POST">
+    {% csrf_token %}
+    <button type="submit">
+        {% if dark_mode %}
+            Light Mode
+        {% else %}
+            Dark Mode
+        {% endif %}
+    </button>
+</form>
+
+<div class="header">
+    <h1>File Organizer</h1>
+</div>
+
+
+<form method="POST" action="/">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Manage Files
+    </button>
+</form>
+
+<hr>
+<hr>
+
+<h2>Restore Files</h2>
+
+<form method="POST" action="/restore/">
+
+    {% csrf_token %}
+
+    <input
+        type="text"
+        name="path"
+        placeholder="Enter Same Folder Path"
+        required
+    >
+
+    <button type="submit">
+        Restore Files
+    </button>
+
+</form>
+
+{% if success_message %}
+<div class="success-box">
+    {{ success_message }}
+</div>
+{% endif %}
+
+<h2>Output</h2>
+
+<div class="output-container">
+
+    <div class="output-box">
+
+        <h3>Logs</h3>
+
+        <textarea readonly>
+
+{% for item in logs %}
+{{ item }}
+{% endfor %}
+
+        </textarea>
+
+    </div>
+
+    <div class="output-box">
+
+        <h3>Summary</h3>
+
+        <textarea readonly>
+
+{% for item in summary %}
+{{ item }}
+{% endfor %}
+
+        </textarea>
+
+    </div>
+
+</div>
+</body>
+</html>
